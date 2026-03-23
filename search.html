@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RoomChha? • Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="page-bg">
+  <header id="rcNavbar" class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo-link">
+        <div class="logo-icon" style="background:linear-gradient(135deg, var(--rc-maroon), #5a0000);">
+          <span class="text-white font-extrabold text-lg">R?</span>
+        </div>
+        <div class="logo-title">RoomChha?</div>
+      </a>
+      <nav id="rcNavRight" class="nav-right"></nav>
+    </div>
+  </header>
+
+  <main class="container py-8">
+    <div class="grid lg-grid-search gap-6">
+      <aside class="rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-5 h-fit">
+        <h1 class="text-xl font-extrabold text-slate-900">Search rooms</h1>
+        <p class="mt-1 text-sm text-slate-600">Search any Kathmandu location and filter instantly.</p>
+
+        <form id="filterForm" class="mt-5 space-y-4">
+          <div class="form-group">
+            <label class="form-label">Location search</label>
+            <input id="q" name="q" class="form-input rc-focus" placeholder="Thamel, Chabahil, Patan, Bhaktapur..." />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label">Min rent (NPR)</label>
+              <input id="min_rent" name="min_rent" type="number" min="2000" class="form-input rc-focus px-3" placeholder="2000" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Max rent (NPR)</label>
+              <input id="max_rent" name="max_rent" type="number" min="2000" class="form-input rc-focus px-3" placeholder="10000" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="flex items-center justify-between">
+              <label class="form-label">Price range slider</label>
+              <span class="text-xs text-slate-500" id="priceLabel">NPR 0 - 10000</span>
+            </div>
+            <div class="mt-2 space-y-2">
+              <input id="rangeMin" type="range" min="0" max="10000" step="500" value="0" class="w-full" />
+              <input id="rangeMax" type="range" min="0" max="10000" step="500" value="10000" class="w-full" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Roommates allowed</label>
+            <select name="roommates" class="form-input rc-focus">
+              <option value="">Any</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label">Amenities</div>
+            <div class="mt-2 grid grid-cols-2 gap-2 text-sm">
+              <label class="flex items-center gap-2"><input type="checkbox" name="amenities" value="wifi" /> Wi‑Fi</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="amenities" value="furnished" /> Furnished</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="amenities" value="kitchen" /> Kitchen</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="amenities" value="laundry" /> Laundry</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="amenities" value="parking" /> Parking</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="amenities" value="electricity_backup" /> Backup</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="amenities" value="attached_bathroom" /> Ensuite</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="amenities" value="balcony" /> Balcony</label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <button id="applyBtn" class="rc-btn rounded-xl px-4 py-3 text-sm font-semibold btn-sky">Apply</button>
+            <button id="resetBtn" type="button" class="rc-btn rounded-xl px-4 py-3 text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline">Reset</button>
+          </div>
+        </form>
+      </aside>
+
+      <section>
+        <div class="flex flex-col gap-4 sm-flex-row sm-items-end sm-justify-between">
+          <div>
+            <div class="text-sm text-slate-600">Results</div>
+            <div class="text-2xl font-extrabold text-slate-900" id="resultsTitle">Rooms in Kathmandu</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="form-label">Sort</label>
+            <select id="sort" class="rc-focus rounded-xl border border-slate-200 px-3 py-2 text-sm">
+              <option value="newest">Newest</option>
+              <option value="rent_asc">Rent: Low → High</option>
+              <option value="rent_desc">Rent: High → Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="loadingGrid" class="mt-5 grid gap-4 sm-grid-2 xl-grid-3">
+          <div class="h-64 rounded-3xl border border-slate-200 rc-shimmer"></div>
+          <div class="h-64 rounded-3xl border border-slate-200 rc-shimmer"></div>
+          <div class="h-64 rounded-3xl border border-slate-200 rc-shimmer"></div>
+        </div>
+
+        <div id="grid" class="hidden mt-5 grid gap-4 sm-grid-2 xl-grid-3"></div>
+
+        <div class="mt-6 flex items-center justify-between gap-3">
+          <button id="prevBtn" class="rc-btn rounded-xl px-4 py-2 text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline">Prev</button>
+          <div class="text-sm text-slate-600" id="pageInfo">Page 1</div>
+          <button id="nextBtn" class="rc-btn rounded-xl px-4 py-2 text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline">Next</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-tagline">If you have a property to rent or are looking for one, remember RoomChha? — Kathmandu's trusted room rental platform.</div>
+      </div>
+      <div class="footer-section">
+        <div class="footer-heading">Contact Us</div>
+        <div class="footer-contact">
+          <div class="footer-contact-item"><strong>Email:</strong> <a href="mailto:supportroomchha@gmail.com" class="rc-link">supportroomchha@gmail.com</a></div>
+          <div class="footer-contact-item"><strong>Phone:</strong> <a href="tel:9806599987" class="rc-link">9806599987</a></div>
+        
+        </div>
+      </div>
+      <div class="footer-section">
+        <div class="footer-heading">Support</div>
+        <div class="footer-links">
+          <a href="index.html#about" class="rc-link">About Us</a>
+          <a href="index.html#privacy" class="rc-link">Privacy Policy</a>
+          <a href="index.html#terms" class="rc-link">Terms & Conditions</a>
+          <a href="index.html#help" class="rc-link">Help & Support</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="text-sm text-slate-600">© <span id="y"></span> <span class="font-semibold text-slate-900">RoomChha?</span> — Kathmandu Room Rentals. Built with love for Nepali students.</div>
+    </div>
+  </footer>
+
+  <script src="js/scripts.js"></script>
+  <script>
+    const { api, toast, escapeHtml, formatNpr } = window.RoomChha;
+    const form = document.getElementById('filterForm');
+    const grid = document.getElementById('grid');
+    const loadingGrid = document.getElementById('loadingGrid');
+    const resultsTitle = document.getElementById('resultsTitle');
+    const pageInfo = document.getElementById('pageInfo');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const sort = document.getElementById('sort');
+
+    let page = 1;
+    let total = 0;
+    const perPage = 10;
+
+    function parseForm() {
+      const fd = new FormData(form);
+      const u = new URL(location.href);
+      const q = (fd.get('q') || '').toString().trim();
+      const min_rent = fd.get('min_rent') || '';
+      const max_rent = fd.get('max_rent') || '';
+      const roommates = fd.get('roommates') || '';
+      const amenities = fd.getAll('amenities');
+      const bookmarked = u.searchParams.get('bookmarked') === '1';
+      const landlord_id = u.searchParams.get('landlord_id') || '';
+      return { q, min_rent, max_rent, roommates, amenities, sort: sort.value, page, bookmarked: bookmarked ? '1' : '', landlord_id };
+    }
+
+    function card(room, me) {
+      const imgs = (() => {
+        try { return room.images_json ? JSON.parse(room.images_json) : []; } catch { return []; }
+      })();
+      const images = (Array.isArray(imgs) && imgs.length ? imgs : [room.cover_image]).filter(Boolean);
+      const first = images[0] || '';
+      const rating = room.avg_rating ? `${room.avg_rating.toFixed(1)}★ (${room.rating_count})` : 'No ratings yet';
+      const size = room.size_sqft ? `${room.size_sqft} sqft` : 'Size n/a';
+      const rm = room.roommates_allowed == 1 ? 'Roommates OK' : 'Solo preferred';
+      const bookmarked = !!(me && room.bookmarked);
+
+      return `
+        <div class="room-card rc-shadow-sm rounded-3xl border border-slate-200 bg-white overflow-hidden transition" data-room-id="${room.id}">
+          <div class="relative">
+            <img src="${escapeHtml(first)}" alt="Room" class="h-44 w-full object-cover" loading="lazy" />
+            ${me ? `<button type="button" class="rcBookmark absolute top-3 right-3 h-9 w-9 rounded-full bg-white-90 border border-slate-200 flex items-center justify-center text-lg ${bookmarked ? 'text-amber-500' : 'text-slate-400'}" data-room-id="${room.id}" data-bookmarked="${bookmarked}" title="${bookmarked ? 'Remove bookmark' : 'Bookmark'}">${bookmarked ? '★' : '☆'}</button>` : ''}
+            ${images.length > 1 ? `
+              <button class="carPrev absolute left-3 top-1-2 h-9 w-9 rounded-full bg-white-90 border border-slate-200" data-images='${escapeHtml(JSON.stringify(images))}' aria-label="Previous">‹</button>
+              <button class="carNext absolute right-3 top-1-2 h-9 w-9 rounded-full bg-white-90 border border-slate-200" data-images='${escapeHtml(JSON.stringify(images))}' aria-label="Next">›</button>
+            ` : ''}
+            <div class="absolute top-3 left-3">
+              <span class="rc-badge rounded-full bg-white-90 px-3 py-1 text-xs font-semibold">${escapeHtml(room.area)}</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="font-bold text-slate-900 truncate">${escapeHtml(room.title)}</div>
+                <div class="mt-1 text-sm text-slate-600 truncate">${escapeHtml(room.location)}</div>
+              </div>
+              <div class="text-right">
+                <div class="text-lg font-extrabold" style="color:var(--rc-maroon)">NPR ${formatNpr(room.rent_npr)}</div>
+                <div class="text-xs text-slate-500">per month</div>
+              </div>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="rc-badge rounded-full px-3 py-1 text-xs text-slate-700">${escapeHtml(size)}</span>
+              <span class="rc-badge rounded-full px-3 py-1 text-xs text-slate-700">${escapeHtml(rm)}</span>
+              <span class="rc-badge rounded-full px-3 py-1 text-xs text-slate-700">${escapeHtml(rating)}</span>
+            </div>
+            <a href="details.html?id=${encodeURIComponent(room.id)}" class="mt-4 block rc-btn rounded-2xl px-4 py-3 text-sm font-semibold text-center btn-sky">
+              View details
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function wireBookmarks(me) {
+      if (!me) return;
+      grid.querySelectorAll('.rcBookmark').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const roomId = parseInt(btn.dataset.roomId, 10);
+          const isBookmarked = btn.dataset.bookmarked === 'true';
+          try {
+            if (isBookmarked) {
+              await api('php/bookmarks.php', { method: 'POST', body: formData({ action: 'remove', room_id: roomId }) });
+              btn.dataset.bookmarked = 'false';
+              btn.textContent = '☆';
+              btn.classList.remove('text-amber-500');
+              btn.classList.add('text-slate-400');
+              btn.title = 'Bookmark';
+            } else {
+              await api('php/bookmarks.php', { method: 'POST', body: formData({ action: 'add', room_id: roomId }) });
+              btn.dataset.bookmarked = 'true';
+              btn.textContent = '★';
+              btn.classList.add('text-amber-500');
+              btn.classList.remove('text-slate-400');
+              btn.title = 'Remove bookmark';
+            }
+          } catch (err) {
+            toast('error', err.message || 'Failed to update bookmark.');
+          }
+        });
+      });
+    }
+
+    function formData(obj) {
+      const fd = new FormData();
+      Object.entries(obj).forEach(([k, v]) => fd.append(k, String(v)));
+      return fd;
+    }
+
+    function wireCarousels() {
+      grid.querySelectorAll('.carPrev, .carNext').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const wrap = btn.closest('.relative');
+          const img = wrap?.querySelector('img');
+          if (!img) return;
+          let images = [];
+          try { images = JSON.parse(btn.dataset.images || '[]'); } catch {}
+          if (!Array.isArray(images) || images.length < 2) return;
+          const cur = img.getAttribute('src');
+          let idx = images.indexOf(cur);
+          if (idx < 0) idx = 0;
+          idx = btn.classList.contains('carNext') ? (idx + 1) % images.length : (idx - 1 + images.length) % images.length;
+          img.setAttribute('src', images[idx]);
+        });
+      });
+    }
+
+    async function loadRooms(pushUrl = true) {
+      loadingGrid.classList.remove('hidden');
+      grid.classList.add('hidden');
+      grid.innerHTML = '';
+      const data = parseForm();
+
+      const u = new URL(location.href);
+      if (pushUrl) {
+        Object.entries(data).forEach(([k,v]) => {
+          if (k === 'amenities') {
+            u.searchParams.delete('amenities');
+            v.forEach(a => u.searchParams.append('amenities', a));
+            return;
+          }
+          if (k === 'page') { u.searchParams.set('page', String(page)); return; }
+          if (v !== '' && v != null) u.searchParams.set(k, String(v));
+          else u.searchParams.delete(k);
+        });
+        history.replaceState({}, '', u.toString());
+      }
+
+      if (data.bookmarked) resultsTitle.textContent = 'My Bookmarked Rooms';
+      else if (data.landlord_id) resultsTitle.textContent = 'Rooms by this landlord';
+      else resultsTitle.textContent = data.q ? `Rooms near "${data.q}"` : 'Rooms in Kathmandu';
+
+      try {
+        const query = new URLSearchParams();
+        Object.entries(data).forEach(([k,v]) => {
+          if (k === 'amenities') v.forEach(a => query.append('amenities', a));
+          else query.set(k, String(v));
+        });
+        const out = await api('php/search_rooms.php?action=search&' + query.toString());
+        if (out.csrf && window.RoomChha?.state) window.RoomChha.state.csrf = out.csrf;
+        total = out.total || 0;
+        const rooms = out.rooms || [];
+        if (!rooms.length) {
+          grid.innerHTML = `
+            <div class="grid-col-full rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-6">
+              <div class="text-lg font-extrabold text-slate-900">No rooms found</div>
+              <div class="mt-1 text-sm text-slate-600">Try a different area name (e.g., Thamel, Patan, Koteshwor) or clear some filters.</div>
+            </div>
+          `;
+        } else {
+          grid.innerHTML = rooms.map(r => card(r, out.me)).join('');
+          wireCarousels();
+          wireBookmarks(out.me);
+        }
+        const maxPage = Math.max(1, Math.ceil(total / perPage));
+        pageInfo.textContent = `Page ${page} of ${maxPage} • ${total} results`;
+        prevBtn.disabled = page <= 1;
+        nextBtn.disabled = page >= maxPage;
+      } catch (e) {
+        toast('error', e.message || 'Failed to load rooms.');
+      } finally {
+        loadingGrid.classList.add('hidden');
+        grid.classList.remove('hidden');
+      }
+    }
+
+    form.addEventListener('submit', (e) => { e.preventDefault(); page = 1; loadRooms(true); });
+    document.getElementById('applyBtn').addEventListener('click', (e) => { e.preventDefault(); page = 1; loadRooms(true); });
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      form.reset();
+      document.getElementById('rangeMin').value = 2000;
+      document.getElementById('rangeMax').value = 10000;
+      document.getElementById('min_rent').value = '';
+      document.getElementById('max_rent').value = '';
+      page = 1;
+      syncRanges();
+      const u = new URL(location.href);
+      u.searchParams.delete('bookmarked');
+      u.searchParams.delete('landlord_id');
+      history.replaceState({}, '', u.toString());
+      loadRooms(true);
+    });
+    sort.addEventListener('change', () => { page = 1; loadRooms(true); });
+    prevBtn.addEventListener('click', () => { if (page > 1) { page--; loadRooms(true); } });
+    nextBtn.addEventListener('click', () => { page++; loadRooms(true); });
+
+    const rangeMin = document.getElementById('rangeMin');
+    const rangeMax = document.getElementById('rangeMax');
+    const minRent = document.getElementById('min_rent');
+    const maxRent = document.getElementById('max_rent');
+    const priceLabel = document.getElementById('priceLabel');
+
+    function syncRanges() {
+      let a = parseInt(rangeMin.value, 10);
+      let b = parseInt(rangeMax.value, 10);
+      if (a > b) [a, b] = [b, a];
+      rangeMin.value = a;
+      rangeMax.value = b;
+      priceLabel.textContent = `NPR ${a} - ${b}`;
+      minRent.value = String(a);
+      maxRent.value = String(b);
+    }
+    let rangeDebounce;
+    function onRangeChange() {
+      syncRanges();
+      clearTimeout(rangeDebounce);
+      rangeDebounce = setTimeout(() => { page = 1; loadRooms(true); }, 300);
+    }
+    rangeMin.addEventListener('input', onRangeChange);
+    rangeMax.addEventListener('input', onRangeChange);
+
+    const u0 = new URL(location.href);
+    const q0 = u0.searchParams.get('q') || '';
+    const page0 = parseInt(u0.searchParams.get('page') || '1', 10);
+    page = isFinite(page0) && page0 > 0 ? page0 : 1;
+    if (q0) document.getElementById('q').value = q0;
+    const bookmarked0 = u0.searchParams.get('bookmarked') === '1';
+    if (bookmarked0) resultsTitle.textContent = 'My Bookmarked Rooms';
+    const min0 = u0.searchParams.get('min_rent');
+    const max0 = u0.searchParams.get('max_rent');
+    if (min0) { minRent.value = min0; rangeMin.value = min0; }
+    if (max0) { maxRent.value = max0; rangeMax.value = max0; }
+    const sort0 = u0.searchParams.get('sort');
+    if (sort0) sort.value = sort0;
+    u0.searchParams.getAll('amenities').forEach(a => {
+      const cb = form.querySelector(`input[type="checkbox"][name="amenities"][value="${a}"]`);
+      if (cb) cb.checked = true;
+    });
+    syncRanges();
+    loadRooms(false);
+  </script>
+</body>
+</html>

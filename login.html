@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RoomChha? • Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="page-bg">
+  <header id="rcNavbar" class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo-link">
+        <div class="logo-icon" style="background:linear-gradient(135deg, var(--rc-maroon), #5a0000);">
+          <span class="text-white font-extrabold text-lg">R?</span>
+        </div>
+        <div class="logo-title">RoomChha?</div>
+      </a>
+      <nav id="rcNavRight" class="nav-right"></nav>
+    </div>
+  </header>
+
+  <main class="container py-10">
+    <div class="container-md mx-auto">
+      <div class="card rc-shadow overflow-hidden">
+        <div class="card-header">
+          <h1 class="text-2xl font-extrabold text-slate-900">Login to RoomChha?</h1>
+          <p class="mt-1 text-sm text-slate-600">Sign in to manage your rooms or continue your search.</p>
+        </div>
+        <div class="p-6">
+          <form id="loginForm" class="space-y-4">
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input name="email" type="email" required class="form-input rc-focus" placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input name="password" type="password" required minlength="6" class="form-input rc-focus" placeholder="••••••••" />
+            </div>
+            <button id="loginBtn" class="w-full rc-btn rounded-xl px-4 py-3 text-sm font-semibold btn-sky">
+              Login
+            </button>
+            <div class="text-sm text-slate-600">
+              New here? <a class="rc-link font-semibold" href="signup.html">Create an account</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/scripts.js"></script>
+  <script>
+    const { api, toast, setLoading } = window.RoomChha;
+    const urlObj = new URL(location.href);
+    const next = urlObj.searchParams.get('next');
+    const signupLink = document.querySelector('a[href="signup.html"]');
+    if (signupLink && next) {
+      signupLink.href = 'signup.html?next=' + encodeURIComponent(next);
+    }
+    const loginForm = document.getElementById('loginForm');
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      setLoading(btn, true, 'Logging in...');
+      try {
+        const fd = new FormData(loginForm);
+        const out = await api('php/login.php', {
+          method: 'POST',
+          body: { action: 'login', email: fd.get('email'), password: fd.get('password') }
+        });
+        toast('success', 'Welcome back!');
+        const target = next || out.redirect || 'search.html';
+        setTimeout(() => { location.href = target; }, 450);
+      } catch (err) {
+        toast('error', err.message || 'Login failed.');
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+  </script>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-tagline">If you have a property to rent or are looking for one, remember RoomChha? — Kathmandu's trusted room rental platform.</div>
+      </div>
+      <div class="footer-section">
+        <div class="footer-heading">Contact Us</div>
+        <div class="footer-contact">
+          <div class="footer-contact-item"><strong>Email:</strong> <a href="mailto:supportroomchha@gmail.com" class="rc-link">supportroomchha@gmail.com</a></div>
+          <div class="footer-contact-item"><strong>Phone:</strong> <a href="tel:9806599987" class="rc-link">9806599987</a></div>
+        </div>
+      </div>
+      <div class="footer-section">
+        <div class="footer-heading">Support</div>
+        <div class="footer-links">
+          <a href="index.html#about" class="rc-link">About Us</a>
+          <a href="index.html#privacy" class="rc-link">Privacy Policy</a>
+          <a href="index.html#terms" class="rc-link">Terms & Conditions</a>
+          <a href="index.html#help" class="rc-link">Help & Support</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="text-sm text-slate-600">© <span id="y"></span> <span class="font-semibold text-slate-900">RoomChha?</span> — Kathmandu Room Rentals. Built with love for Nepali students.</div>
+    </div>
+  </footer>
+</body>
+</html>

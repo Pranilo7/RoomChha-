@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RoomChha?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="page-bg">
+  <header id="rcNavbar" class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo-link">
+        <div class="logo-icon" style="background:linear-gradient(135deg, var(--rc-maroon), #5a0000);">
+          <span class="text-white font-extrabold text-lg">R?</span>
+        </div>
+        <div class="logo-text">
+          <div class="logo-title">RoomChha?</div>
+          <div class="logo-subtitle">Kathmandu student rentals</div>
+        </div>
+      </a>
+      <nav id="rcNavRight" class="nav-right"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section-pad">
+      <div class="grid lg-grid-2 gap-10 items-center">
+        <div>
+          <div class="hero-badge">
+            <span class="dot-sm" style="background:var(--rc-sky)"></span>
+            Nepal's #1 room rental platform for students & young professionals
+          </div>
+          <h1 class="hero-title">
+            Find Your Perfect Student Room in Kathmandu?
+          </h1>
+          <p class="hero-desc">
+            Find clean, safe student rooms across Kathmandu with simple filters and verified listings.
+          </p>
+
+          <form id="heroSearch" class="hero-form">
+            <div class="hero-form-inner">
+              <input id="heroQ" class="hero-input rc-focus"
+                     placeholder="Search any location (e.g., Thamel, Chabahil, Patan, Bhaktapur...)" />
+              <button type="submit" class="rc-btn rounded-xl px-5 py-3 text-sm font-semibold btn-sky">
+                Search Rooms
+              </button>
+            </div>
+            <div class="mt-2 text-xs text-slate-500 px-1">
+              Tip: Try searching "New Baneshwor", "Lazimpat", "Jorpati", or any area name.
+            </div>
+          </form>
+
+          <div class="hero-actions">
+            <a href="search.html" class="rc-btn rounded-xl px-4 py-2 text-sm font-semibold btn-sky">Search Rooms</a>
+            <a href="dashboard.html" class="rc-btn rounded-xl px-4 py-2 text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline">Post a Room</a>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="card rc-shadow overflow-hidden">
+            <div class="card-header">
+              <div class="text-sm font-semibold text-slate-900">Featured areas</div>
+              <div class="text-xs text-slate-500 mt-1">Tap an area to search instantly.</div>
+            </div>
+            <div class="p-5 grid grid-cols-2 lg-grid-areas gap-3">
+              <button class="areaBtn area-card rc-btn" data-area="Thamel">
+                <div class="area-card-title">Thamel</div>
+                <div class="area-card-desc">Walkable & lively</div>
+              </button>
+              <button class="areaBtn area-card rc-btn" data-area="Chabahil">
+                <div class="area-card-title">Chabahil</div>
+                <div class="area-card-desc">Great transport</div>
+              </button>
+              <button class="areaBtn area-card rc-btn" data-area="Koteshwor">
+                <div class="area-card-title">Koteshwor</div>
+                <div class="area-card-desc">Budget-friendly</div>
+              </button>
+              <button class="areaBtn area-card rc-btn" data-area="New Baneshwor">
+                <div class="area-card-title">New Baneshwor</div>
+                <div class="area-card-desc">Central & busy</div>
+              </button>
+              <button class="areaBtn area-card rc-btn" data-area="Lazimpat">
+                <div class="area-card-title">Lazimpat</div>
+                <div class="area-card-desc">Premium options</div>
+              </button>
+              <button class="areaBtn area-card rc-btn" data-area="Patan">
+                <div class="area-card-title">Patan</div>
+                <div class="area-card-desc">Calm & cultured</div>
+              </button>
+              <button class="areaBtn area-card rc-btn" data-area="Bhaktapur">
+                <div class="area-card-title">Bhaktapur</div>
+                <div class="area-card-desc">Affordable & safe</div>
+              </button>
+              <button class="areaBtn area-card rc-btn" data-area="Kalanki">
+                <div class="area-card-title">Kalanki</div>
+                <div class="area-card-desc">Ring road access</div>
+              </button>
+            </div>
+            <div class="px-5 pb-5">
+              <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3 flex items-center justify-between">
+                <div>
+                  <div class="text-xs text-slate-500">Trusted by students</div>
+                  <div class="text-sm font-bold text-slate-900">Fast search • Verified landlords • Safe connections</div>
+                </div>
+                <div class="hidden sm-show items-center gap-2">
+                  <span class="dot-sm" style="background:var(--rc-sky)"></span>
+                  <span class="dot-sm" style="background:var(--rc-maroon)"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pb">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Student-friendly, modern, and fast</h2>
+          <p class="mt-2 text-slate-600">Everything works smoothly — search, filters, contact, reviews, and connections.</p>
+        </div>
+        <a href="signup.html" class="hidden sm-show rc-btn rounded-xl px-4 py-2 text-sm font-semibold btn-sky">Get started</a>
+      </div>
+
+      <div class="mt-6 grid md-grid-3 gap-4">
+        <div class="rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-5">
+          <div class="text-sm font-semibold">"Found my room in 10 minutes."</div>
+          <p class="mt-2 text-sm text-slate-600">Filters are super clean. Contact was unlocked right after login. Smooth experience.</p>
+          <div class="mt-4 text-xs text-slate-500">Aarav, New Baneshwor</div>
+        </div>
+        <div class="rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-5">
+          <div class="text-sm font-semibold">"Premium UI, no confusion."</div>
+          <p class="mt-2 text-sm text-slate-600">Looks modern and works perfectly on my phone. Loved the location search.</p>
+          <div class="mt-4 text-xs text-slate-500">Nisha, Lazimpat</div>
+        </div>
+        <div class="rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-5">
+          <div class="text-sm font-semibold">"Posting rooms is easy."</div>
+          <p class="mt-2 text-sm text-slate-600">As a landlord, dashboard flow is simple. Admin approvals keep it clean.</p>
+          <div class="mt-4 text-xs text-slate-500">Mina, Patan</div>
+        </div>
+      </div>
+
+      <div class="mt-8 rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-6 flex flex-col sm-flex-row items-start sm-items-center justify-between gap-4">
+        <div>
+          <div class="text-sm font-bold text-slate-900">Ready to find your next room?</div>
+          <div class="text-sm text-slate-600">Start with a quick search by area and refine from there.</div>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="search.html" class="rc-btn rounded-xl px-4 py-2 text-sm font-semibold btn-maroon">Search Rooms</a>
+          <div class="text-xs sm-text-sm text-slate-500">New here? <a href="signup.html" class="rc-link font-semibold">Create an account</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-tagline">If you have a property to rent or are looking for one, remember RoomChha? — Kathmandu's trusted room rental platform.</div>
+      </div>
+      <div class="footer-section">
+        <div class="footer-heading">Contact Us</div>
+        <div class="footer-contact">
+          <div class="footer-contact-item"><strong>Email:</strong> <a href="mailto:supportroomchha@gmail.com" class="rc-link">supportroomchha@gmail.com</a></div>
+          <div class="footer-contact-item"><strong>Phone:</strong> <a href="tel:9806599987" class="rc-link">9806599987</a></div>
+          
+        </div>
+      </div>
+      <div class="footer-section">
+        <div class="footer-heading">Support</div>
+        <div class="footer-links">
+          <a href="index.html#about" class="rc-link">About Us</a>
+          <a href="index.html#privacy" class="rc-link">Privacy Policy</a>
+          <a href="index.html#terms" class="rc-link">Terms & Conditions</a>
+          <a href="index.html#help" class="rc-link">Help & Support</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="text-sm text-slate-600">© <span id="y"></span> <span class="font-semibold text-slate-900">RoomChha?</span> — Kathmandu Room Rentals. Built with love for Nepali students.</div>
+    </div>
+  </footer>
+
+  <script src="js/scripts.js"></script>
+  <script>
+    document.getElementById('heroSearch').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = document.getElementById('heroQ').value.trim();
+      const url = new URL('search.html', location.href);
+      if (q) url.searchParams.set('q', q);
+      location.href = url.toString();
+    });
+    document.querySelectorAll('.areaBtn').forEach(b => {
+      b.addEventListener('click', () => {
+        const url = new URL('search.html', location.href);
+        url.searchParams.set('q', b.dataset.area);
+        location.href = url.toString();
+      });
+    });
+  </script>
+</body>
+</html>

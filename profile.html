@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RoomChha? • Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="page-bg">
+  <header id="rcNavbar" class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo-link">
+        <div class="logo-icon" style="background:linear-gradient(135deg, var(--rc-maroon), #5a0000);">
+          <span class="text-white font-extrabold text-lg">R?</span>
+        </div>
+        <div class="logo-title">RoomChha?</div>
+      </a>
+      <nav id="rcNavRight" class="nav-right"></nav>
+    </div>
+  </header>
+
+  <main class="container py-8">
+    <div id="loading" class="h-56 rounded-3xl border border-slate-200 rc-shimmer"></div>
+
+    <div id="page" class="hidden grid lg-grid-profile gap-6">
+      <section class="rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-6">
+        <div class="flex items-start gap-5">
+          <div class="h-20 w-20 rounded-3xl border border-slate-200 overflow-hidden bg-slate-50 flex items-center justify-center">
+            <img id="avatarImg" class="h-full w-full object-cover hidden" alt="Profile picture" style="height:100%;width:100%" />
+            <div id="avatarFallback" class="text-2xl font-extrabold text-white flex items-center justify-center" style="background:var(--rc-maroon);height:100%;width:100%"></div>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-col gap-4 sm-flex-row sm-items-start sm-justify-between">
+              <div class="min-w-0">
+                <h1 id="name" class="text-2xl font-extrabold text-slate-900 truncate sm-text-3xl"></h1>
+                <div class="mt-1 text-sm text-slate-600"><span id="type"></span> • <span id="loc"></span></div>
+                <div id="contactLine" class="mt-2 text-sm text-slate-700"></div>
+              </div>
+              <div class="flex gap-2">
+                <button id="connectBtn" class="rc-btn rounded-2xl px-4 py-3 text-sm font-semibold btn-maroon">Connect</button>
+                <button id="editBtn" class="hidden rc-btn rounded-2xl px-4 py-3 text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline">Edit Profile</button>
+              </div>
+            </div>
+            <p id="bio" class="mt-4 text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+            <div id="landlordRoomsLink" class="mt-4 hidden">
+              <a id="viewRoomsBtn" href="#" class="rc-btn rounded-2xl px-4 py-3 text-sm font-semibold inline-flex items-center gap-2 btn-sky">
+                View their rooms →
+              </a>
+            </div>
+            <div class="mt-3 text-xs text-slate-500">Member since <span id="since"></span></div>
+            <div class="mt-2 text-xs text-slate-500" id="connectHint"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-6">
+        <div class="text-sm font-semibold text-slate-900">How connections work</div>
+        <div class="mt-2 text-sm text-slate-600">
+          Send a request with <span class="font-semibold">Connect</span>. Accept or reject from the notifications bell in the top navbar.
+          Once connected, you can collaborate confidently.
+        </div>
+        <div class="mt-5 rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
+          Safety reminder: never pay upfront without verifying room and landlord.
+        </div>
+        <a href="search.html" class="mt-5 block rc-btn rounded-2xl px-4 py-3 text-sm font-semibold text-center btn-sky">Browse rooms</a>
+      </aside>
+    </div>
+  </main>
+
+  <div id="editModal" class="hidden fixed inset-0 z-50 modal-overlay p-4">
+    <div data-modal-panel class="rc-modal rc-shadow max-w-lg w-full mx-auto mt-16 rounded-3xl border border-slate-200 bg-white overflow-hidden">
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+        <div class="font-extrabold text-slate-900">Edit profile</div>
+        <button data-modal-close class="text-slate-600 hover-text-slate-900" aria-label="Close">✕</button>
+      </div>
+      <form id="editForm" class="p-5 space-y-4" enctype="multipart/form-data">
+        <div class="form-group">
+          <label class="form-label">Full name</label>
+          <input name="full_name" required class="form-input rc-focus" />
+        </div>
+        <div class="grid gap-3 sm-grid-2">
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input name="phone" class="form-input rc-focus" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Location</label>
+            <input name="location" class="form-input rc-focus" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Bio</label>
+          <textarea name="bio" rows="3" class="form-input rc-focus"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Profile picture (optional)</label>
+          <input name="profile_picture" type="file" accept="image/*" class="form-input input-file rounded-xl" />
+        </div>
+        <button id="saveBtn" class="w-full rc-btn rounded-2xl px-4 py-3 text-sm font-semibold btn-maroon">Save changes</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/scripts.js"></script>
+  <script>
+    const { api, toast, wireModal, setLoading } = window.RoomChha;
+    const id = window.RoomChha.getIdParam();
+    if (!id) location.href = 'index.html';
+    const edit = wireModal('#editModal');
+
+    let me = null;
+    let profile = null;
+    let connection = null;
+
+    function connectUi() {
+      const btn = document.getElementById('connectBtn');
+      const hint = document.getElementById('connectHint');
+
+      if (!me || (me.id == profile.id)) {
+        btn.classList.add('hidden');
+        hint.textContent = me && (me.id == profile.id) ? 'This is your profile.' : 'Login to connect with people.';
+        return;
+      }
+      btn.classList.remove('hidden');
+
+      if (!connection || connection.direction === 'none') {
+        btn.textContent = 'Connect';
+        hint.textContent = 'Send a connection request.';
+        return;
+      }
+      if (connection.direction === 'connected') {
+        btn.textContent = 'Connected';
+        hint.textContent = 'You are connected.';
+        return;
+      }
+      if (connection.direction === 'outgoing' && connection.status === 'pending') {
+        btn.textContent = 'Pending (Cancel)';
+        hint.textContent = 'Waiting for response.';
+        return;
+      }
+      if (connection.direction === 'incoming' && connection.status === 'pending') {
+        btn.textContent = 'Incoming request (check bell)';
+        hint.textContent = 'Accept or reject from notifications.';
+        return;
+      }
+      btn.textContent = 'Connect';
+      hint.textContent = 'Send a request.';
+    }
+
+    async function loadProfile() {
+      document.getElementById('loading').classList.remove('hidden');
+      document.getElementById('page').classList.add('hidden');
+      try {
+        const out = await api('php/handle_notification.php?action=profile&id=' + encodeURIComponent(id));
+        me = out.me || null;
+        profile = out.profile;
+        connection = out.connection || null;
+
+        document.title = `RoomChha? • ${profile.full_name}`;
+        document.getElementById('name').textContent = profile.full_name;
+        document.getElementById('type').textContent = profile.user_type === 'landlord' ? 'Landlord' : 'Student / Renter';
+        document.getElementById('loc').textContent = profile.location || 'Kathmandu';
+        document.getElementById('bio').textContent = profile.bio || 'No bio yet.';
+        document.getElementById('since').textContent = (profile.created_at || '').slice(0, 10);
+
+        const fall = document.getElementById('avatarFallback');
+        fall.textContent = (profile.full_name || 'U').slice(0,1).toUpperCase();
+        if (profile.profile_picture) {
+          const img = document.getElementById('avatarImg');
+          img.src = profile.profile_picture;
+          img.classList.remove('hidden');
+          fall.classList.add('hidden');
+        }
+
+        const contact = [];
+        if (profile.email) contact.push(`<span class="font-semibold">Email:</span> ${profile.email}`);
+        if (profile.phone) contact.push(`<span class="font-semibold">Phone:</span> ${profile.phone}`);
+        document.getElementById('contactLine').innerHTML = contact.length ? contact.join(' • ') : `<span class="text-slate-500 text-sm">Contact hidden until login/connection.</span>`;
+
+        const isMe = me && (String(me.id) === String(profile.id));
+        document.getElementById('editBtn').classList.toggle('hidden', !isMe);
+
+        const roomsLink = document.getElementById('landlordRoomsLink');
+        const viewRoomsBtn = document.getElementById('viewRoomsBtn');
+        if (profile.user_type === 'landlord' && profile.id) {
+          roomsLink.classList.remove('hidden');
+          viewRoomsBtn.href = 'search.html?landlord_id=' + encodeURIComponent(profile.id);
+        } else {
+          roomsLink.classList.add('hidden');
+        }
+
+        connectUi();
+      } catch (e) {
+        toast('error', e.message || 'Failed to load profile.');
+        setTimeout(() => location.href = 'index.html', 650);
+      } finally {
+        document.getElementById('loading').classList.add('hidden');
+        document.getElementById('page').classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('editBtn').addEventListener('click', () => {
+      const f = document.getElementById('editForm');
+      f.full_name.value = profile.full_name || '';
+      f.phone.value = profile.phone || '';
+      f.location.value = profile.location || '';
+      f.bio.value = profile.bio || '';
+      edit.open();
+    });
+
+    document.getElementById('editForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('saveBtn');
+      setLoading(btn, true, 'Saving...');
+      try {
+        const fd = new FormData(e.target);
+        fd.append('action', 'update_profile');
+        const res = await fetch('php/handle_notification.php', { method: 'POST', body: fd, credentials: 'same-origin', headers: { 'X-CSRF-Token': window.RoomChha.state.csrf || '' } });
+        const out = await res.json();
+        if (!res.ok || out.ok === false) throw new Error(out.error || 'Update failed.');
+        toast('success', 'Profile updated.');
+        edit.close();
+        await loadProfile();
+      } catch (err) {
+        toast('error', err.message || 'Update failed.');
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+
+    document.getElementById('connectBtn').addEventListener('click', async () => {
+      if (!me) {
+        toast('info', 'Please login to connect.');
+        setTimeout(() => location.href = 'login.html', 600);
+        return;
+      }
+      try {
+        if (connection?.direction === 'outgoing' && connection?.status === 'pending') {
+          await api('php/send_connect.php', { method: 'POST', body: { action: 'cancel', recipient_id: profile.id } });
+          toast('info', 'Request cancelled.');
+        } else if (connection?.direction === 'connected') {
+          toast('success', 'Already connected.');
+          return;
+        } else if (connection?.direction === 'incoming' && connection?.status === 'pending') {
+          toast('info', 'Incoming request. Please accept/reject from the bell.');
+          return;
+        } else {
+          await api('php/send_connect.php', { method: 'POST', body: { action: 'send', recipient_id: profile.id } });
+          toast('success', 'Connection request sent.');
+        }
+        const out = await api('php/handle_notification.php?action=profile&id=' + encodeURIComponent(profile.id));
+        connection = out.connection || null;
+        connectUi();
+      } catch (e) {
+        toast('error', e.message || 'Failed.');
+      }
+    });
+
+    loadProfile();
+  </script>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-tagline">If you have a property to rent or are looking for one, remember RoomChha? — Kathmandu's trusted room rental platform.</div>
+      </div>
+      <div class="footer-section">
+        <div class="footer-heading">Contact Us</div>
+        <div class="footer-contact">
+          <div class="footer-contact-item"><strong>Email:</strong> <a href="mailto:supportroomchha@gmail.com" class="rc-link">supportroomchha@gmail.com</a></div>
+          <div class="footer-contact-item"><strong>Phone:</strong> <a href="tel:9806599987" class="rc-link">9806599987</a></div>
+        </div>
+      </div>
+      <div class="footer-section">
+        <div class="footer-heading">Support</div>
+        <div class="footer-links">
+          <a href="index.html#about" class="rc-link">About Us</a>
+          <a href="index.html#privacy" class="rc-link">Privacy Policy</a>
+          <a href="index.html#terms" class="rc-link">Terms & Conditions</a>
+          <a href="index.html#help" class="rc-link">Help & Support</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="text-sm text-slate-600">© <span id="y"></span> <span class="font-semibold text-slate-900">RoomChha?</span> — Kathmandu Room Rentals. Built with love for Nepali students.</div>
+    </div>
+  </footer>
+</body>
+</html>

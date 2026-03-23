@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RoomChha? • Room Details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="page-bg">
+  <header id="rcNavbar" class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo-link">
+        <div class="logo-icon" style="background:linear-gradient(135deg, var(--rc-maroon), #5a0000);">
+          <span class="text-white font-extrabold text-lg">R?</span>
+        </div>
+        <div class="logo-title">RoomChha?</div>
+      </a>
+      <nav id="rcNavRight" class="nav-right"></nav>
+    </div>
+  </header>
+
+  <main class="container py-8">
+    <a href="search.html" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover-text-slate-900">
+      <span class="text-xl leading-none">‹</span> Back to search
+    </a>
+
+    <div id="pageLoading" class="mt-4 grid lg-grid-details gap-6">
+      <div class="h-420 rounded-3xl border border-slate-200 rc-shimmer"></div>
+      <div class="h-420 rounded-3xl border border-slate-200 rc-shimmer"></div>
+    </div>
+
+    <div id="page" class="hidden mt-4 grid lg-grid-details gap-6">
+      <section class="rc-shadow-sm rounded-3xl border border-slate-200 bg-white overflow-hidden">
+        <div class="relative">
+          <img id="mainImg" class="details-img w-full object-cover" alt="Room image" />
+          <button id="imgPrev" class="absolute left-4 top-1-2 h-10 w-10 rounded-full bg-white-90 border border-slate-200">‹</button>
+          <button id="imgNext" class="absolute right-4 top-1-2 h-10 w-10 rounded-full bg-white-90 border border-slate-200">›</button>
+          <div class="absolute top-4 left-4 flex gap-2">
+            <span id="areaBadge" class="rc-badge rounded-full bg-white-90 px-3 py-1 text-xs font-semibold"></span>
+            <span id="rentBadge" class="rc-badge rounded-full bg-white-90 px-3 py-1 text-xs font-semibold" style="color:var(--rc-maroon)"></span>
+          </div>
+        </div>
+        <div id="thumbs" class="p-4 border-b border-slate-100 flex gap-2 overflow-auto"></div>
+        <div class="p-6">
+          <div id="statusBanner" class="hidden mb-4 rounded-2xl border px-4 py-3 text-sm"></div>
+          <h1 id="title" class="text-2xl font-extrabold text-slate-900 sm-text-3xl"></h1>
+          <div class="mt-2 text-sm text-slate-600" id="location"></div>
+
+          <div class="mt-4 flex flex-wrap gap-2" id="metaBadges"></div>
+
+          <div class="mt-6">
+            <div class="text-sm font-semibold text-slate-900">Description</div>
+            <p class="mt-2 text-sm text-slate-700 leading-relaxed" id="desc"></p>
+          </div>
+
+          <div class="mt-6 grid gap-6 sm-grid-2">
+            <div>
+              <div class="text-sm font-semibold text-slate-900">Amenities</div>
+              <div class="mt-2 flex flex-wrap gap-2" id="amenities"></div>
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-slate-900">House rules</div>
+              <div class="mt-2 text-sm text-slate-700 whitespace-pre-line" id="rules"></div>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-4">
+            <div class="text-sm font-semibold text-slate-900">Nearby landmarks</div>
+            <div class="mt-2 text-sm text-slate-600">Bus stop, groceries, cafes, and main roads typically within 5–10 minutes (varies by exact lane).</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="space-y-4">
+        <div class="rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-5">
+          <div class="text-xs text-slate-500">Monthly rent</div>
+          <div class="text-3xl font-extrabold" style="color:var(--rc-maroon)"><span id="rent"></span> <span class="text-sm font-semibold text-slate-500">NPR</span></div>
+          <div class="mt-2 text-sm text-slate-600" id="avail"></div>
+
+          <div class="mt-5 grid grid-cols-2 gap-2">
+            <button id="viewContactBtn" class="rc-btn rounded-2xl px-4 py-3 text-sm font-semibold btn-sky">View Contact</button>
+            <button id="reportBtn" class="rc-btn rounded-2xl px-4 py-3 text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline">Report</button>
+          </div>
+          <div id="bookmarkWrap" class="mt-3 hidden">
+            <button id="bookmarkBtn" class="rc-btn rounded-2xl px-4 py-3 text-sm font-semibold w-full btn-outline border border-slate-200 rc-btn-outline flex items-center justify-center gap-2">
+              <span id="bookmarkIcon">☆</span> <span id="bookmarkLabel">Bookmark</span>
+            </button>
+          </div>
+          <div class="mt-4">
+            <div class="text-xs text-slate-500">Landlord</div>
+            <a id="landlordLink" class="mt-1 inline-flex items-center gap-2 font-semibold rc-link" href="#">
+              <span id="landlordName"></span>
+              <span class="text-slate-400">→</span>
+            </a>
+          </div>
+
+          <button id="connectBtn" class="mt-4 w-full rc-btn rounded-2xl px-4 py-3 text-sm font-semibold btn-maroon">
+            Connect
+          </button>
+          <div class="mt-2 text-xs text-slate-500" id="connectHint"></div>
+        </div>
+
+        <div class="rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-sm font-semibold text-slate-900">Reviews</div>
+              <div class="text-xs text-slate-500">Star ratings and comments</div>
+            </div>
+            <div class="text-sm font-semibold text-slate-700" id="ratingSummary"></div>
+          </div>
+
+          <div id="commentGate" class="mt-4 hidden rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
+            Please <a class="rc-link font-semibold" href="login.html">login</a> to leave a review.
+          </div>
+
+          <form id="commentForm" class="mt-4 space-y-3 hidden">
+            <div class="flex items-center gap-2">
+              <label class="form-label">Your rating</label>
+              <select name="rating" class="rc-focus rounded-xl border border-slate-200 px-3 py-2 text-sm">
+                <option value="5">5 ★</option>
+                <option value="4">4 ★</option>
+                <option value="3">3 ★</option>
+                <option value="2">2 ★</option>
+                <option value="1">1 ★</option>
+              </select>
+            </div>
+            <textarea name="comment" rows="3" class="form-input rc-focus" placeholder="Share your experience..."></textarea>
+            <button id="commentBtn" class="w-full rc-btn rounded-2xl px-4 py-3 text-sm font-semibold btn-sky">Post review</button>
+          </form>
+
+          <div id="comments" class="mt-4 space-y-3"></div>
+        </div>
+
+        <div class="rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-5">
+          <div class="text-sm font-semibold text-slate-900">Similar rooms</div>
+          <div class="mt-3 space-y-3" id="similar"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="contactModal" class="hidden fixed inset-0 z-50 modal-overlay p-4">
+    <div data-modal-panel class="rc-modal rc-shadow max-w-md w-full mx-auto mt-24 rounded-3xl border border-slate-200 bg-white overflow-hidden">
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+        <div class="font-extrabold text-slate-900">Contact landlord</div>
+        <button data-modal-close class="text-slate-600 hover-text-slate-900" aria-label="Close">✕</button>
+      </div>
+      <div class="p-5 space-y-3">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+          <div class="text-xs text-slate-500">Name</div>
+          <div class="text-sm font-semibold text-slate-900" id="cName"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <a id="callBtn" class="rc-btn rounded-2xl px-4 py-3 text-sm font-semibold text-center btn-maroon" href="#">Call Now</a>
+          <a id="mailBtn" class="rc-btn rounded-2xl px-4 py-3 text-sm font-semibold text-center btn-sky" href="#">Email</a>
+        </div>
+        <div class="text-xs text-slate-500">Tip: Always verify details before sending any payment.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="reportModal" class="hidden fixed inset-0 z-50 modal-overlay p-4">
+    <div data-modal-panel class="rc-modal rc-shadow max-w-md w-full mx-auto mt-24 rounded-3xl border border-slate-200 bg-white overflow-hidden">
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+        <div class="font-extrabold text-slate-900">Report listing</div>
+        <button data-modal-close class="text-slate-600 hover-text-slate-900" aria-label="Close">✕</button>
+      </div>
+      <form id="reportForm" class="p-5 space-y-3">
+        <div class="form-group">
+          <label class="form-label">Reason</label>
+          <input name="reason" class="form-input rc-focus" placeholder="e.g., Fake listing / wrong rent / unsafe content" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Details (optional)</label>
+          <textarea name="details" rows="3" class="form-input rc-focus" placeholder="Add any helpful details..."></textarea>
+        </div>
+        <button id="reportSendBtn" class="w-full rc-btn rounded-2xl px-4 py-3 text-sm font-semibold btn-maroon">
+          Submit report
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/scripts.js"></script>
+  <script>
+    const { api, toast, wireModal, escapeHtml, formatNpr, setLoading } = window.RoomChha;
+    const roomId = window.RoomChha.getIdParam();
+    if (!roomId) location.href = 'search.html';
+    const nextParam = encodeURIComponent(location.pathname + location.search);
+
+    const contact = wireModal('#contactModal');
+    const report = wireModal('#reportModal');
+
+    let images = [];
+    let idx = 0;
+    let landlord = null;
+    let me = null;
+
+    function setImg(i) {
+      if (!images.length) return;
+      idx = (i + images.length) % images.length;
+      document.getElementById('mainImg').src = images[idx];
+      document.querySelectorAll('[data-thumb]').forEach((t, n) => {
+        t.classList.toggle('ring-4', n === idx);
+      });
+    }
+
+    async function loadComments() {
+      try {
+        const out = await api('php/add_comment.php?action=list&room_id=' + encodeURIComponent(roomId));
+        const sum = out.summary || { avg_rating: null, count: 0 };
+        document.getElementById('ratingSummary').textContent = sum.avg_rating ? `${sum.avg_rating.toFixed(1)}★ (${sum.count})` : 'No ratings';
+        const c = out.comments || [];
+        const box = document.getElementById('comments');
+        box.innerHTML = c.length ? c.map(x => `
+          <div class="rounded-2xl border border-slate-200 bg-white p-4">
+            <div class="flex items-center justify-between gap-3">
+              <div class="text-sm font-semibold text-slate-900">${escapeHtml(x.full_name)}</div>
+              <div class="text-xs font-semibold text-slate-700">${'★'.repeat(Number(x.rating || 0))}</div>
+            </div>
+            <div class="mt-2 text-sm text-slate-700">${escapeHtml(x.comment)}</div>
+            <div class="mt-2 text-xs text-slate-500">${escapeHtml(x.created_at)}</div>
+          </div>
+        `).join('') : `<div class="text-sm text-slate-600">Be the first to leave a review.</div>`;
+      } catch (_) {}
+    }
+
+    function connectUi(conn) {
+      const btn = document.getElementById('connectBtn');
+      const hint = document.getElementById('connectHint');
+      if (!me) {
+        btn.textContent = 'Connect';
+        hint.textContent = 'Login to send a connection request.';
+        return;
+      }
+      if (!conn || conn.direction === 'none') {
+        btn.textContent = 'Connect';
+        hint.textContent = 'Send a request and get notified when accepted.';
+        return;
+      }
+      if (conn.direction === 'connected') {
+        btn.textContent = 'Connected';
+        hint.textContent = 'You are connected.';
+        return;
+      }
+      if (conn.direction === 'outgoing' && conn.status === 'pending') {
+        btn.textContent = 'Pending (Cancel)';
+        hint.textContent = 'Waiting for response.';
+        return;
+      }
+      if (conn.direction === 'incoming' && conn.status === 'pending') {
+        btn.textContent = 'Incoming request (check bell)';
+        hint.textContent = 'Accept or reject from notifications.';
+        return;
+      }
+      btn.textContent = 'Connect';
+      hint.textContent = 'Send a request.';
+    }
+
+    async function loadRoom() {
+      document.getElementById('pageLoading').classList.remove('hidden');
+      document.getElementById('page').classList.add('hidden');
+      try {
+        const out = await api('php/search_rooms.php?action=details&id=' + encodeURIComponent(roomId));
+        if (out.csrf && window.RoomChha?.state) window.RoomChha.state.csrf = out.csrf;
+        me = out.me || null;
+        const r = out.room;
+        landlord = out.landlord;
+        images = (out.images || []).filter(Boolean);
+        if (!images.length) images = ['https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=80'];
+
+        document.title = `RoomChha? • ${r.title}`;
+        document.getElementById('title').textContent = r.title;
+        document.getElementById('location').textContent = r.location;
+        document.getElementById('desc').textContent = r.description;
+        document.getElementById('rules').textContent = r.rules || 'No special rules provided.';
+        document.getElementById('areaBadge').textContent = r.area;
+        document.getElementById('rentBadge').textContent = `NPR ${formatNpr(r.rent_npr)}`;
+        document.getElementById('rent').textContent = formatNpr(r.rent_npr);
+        document.getElementById('avail').textContent = r.available_from ? `Available from: ${r.available_from}` : 'Availability: flexible';
+
+        const sb = document.getElementById('statusBanner');
+        if (r.status && r.status !== 'approved') {
+          sb.classList.remove('hidden');
+          if (r.status === 'pending') {
+            sb.className = 'mb-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900';
+            sb.textContent = 'Status: Pending approval (visible only to you/admin).';
+          } else if (r.status === 'rejected') {
+            sb.className = 'mb-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900';
+            sb.textContent = 'Status: Rejected (edit and resubmit from dashboard).';
+          }
+        } else {
+          sb.classList.add('hidden');
+        }
+
+        document.getElementById('landlordName').textContent = landlord?.name || 'Landlord';
+        document.getElementById('landlordLink').href = 'profile.html?id=' + encodeURIComponent(landlord.id);
+
+        const meta = [];
+        if (r.size_sqft) meta.push(`${r.size_sqft} sqft`);
+        meta.push(r.roommates_allowed == 1 ? 'Roommates OK' : 'Solo preferred');
+        meta.push(r.available_from ? `From ${r.available_from}` : 'Flexible move-in');
+        document.getElementById('metaBadges').innerHTML = meta.map(x => `<span class="rc-badge rounded-full px-3 py-1 text-xs text-slate-700">${escapeHtml(x)}</span>`).join('');
+
+        const am = out.amenities || [];
+        document.getElementById('amenities').innerHTML = am.length
+          ? am.map(a => `<span class="rc-badge rounded-full px-3 py-1 text-xs text-slate-700">${escapeHtml(a.label)}</span>`).join('')
+          : `<span class="text-sm text-slate-600">No amenities listed.</span>`;
+
+        const thumbs = document.getElementById('thumbs');
+        thumbs.innerHTML = images.map((src, i) => `
+          <button data-thumb="${i}" class="rounded-2xl border border-slate-200 overflow-hidden">
+            <img src="${escapeHtml(src)}" class="h-16 w-24 object-cover" alt="Thumb ${i+1}" loading="lazy" />
+          </button>
+        `).join('');
+        thumbs.querySelectorAll('[data-thumb]').forEach(b => b.addEventListener('click', () => setImg(parseInt(b.dataset.thumb, 10))));
+        setImg(0);
+
+        const sim = out.similar || [];
+        document.getElementById('similar').innerHTML = sim.length ? sim.map(s => `
+          <a href="details.html?id=${encodeURIComponent(s.id)}" class="block rounded-2xl border border-slate-200 bg-white p-4 transition room-card">
+            <div class="flex gap-3">
+              <img src="${escapeHtml(s.cover_image || images[0])}" class="h-14 w-20 rounded-xl object-cover border border-slate-200" alt="Similar" />
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(s.title)}</div>
+                <div class="text-xs text-slate-600 truncate">${escapeHtml(s.location)}</div>
+                <div class="text-xs font-semibold" style="color:var(--rc-maroon)">NPR ${formatNpr(s.rent_npr)}</div>
+              </div>
+            </div>
+          </a>
+        `).join('') : `<div class="text-sm text-slate-600">No similar rooms found.</div>`;
+
+        document.getElementById('commentGate').classList.toggle('hidden', !!me);
+        document.getElementById('commentForm').classList.toggle('hidden', !me);
+
+        const wrap = document.getElementById('bookmarkWrap');
+        const bBtn = document.getElementById('bookmarkBtn');
+        const bIcon = document.getElementById('bookmarkIcon');
+        const bLabel = document.getElementById('bookmarkLabel');
+        if (me) {
+          wrap.classList.remove('hidden');
+          const bookmarked = !!(out.bookmarked);
+          bIcon.textContent = bookmarked ? '★' : '☆';
+          bLabel.textContent = bookmarked ? 'Remove bookmark' : 'Bookmark';
+          bBtn.dataset.bookmarked = String(bookmarked);
+        } else {
+          wrap.classList.add('hidden');
+        }
+
+        try {
+          const prof = await api('php/handle_notification.php?action=profile&id=' + encodeURIComponent(landlord.id));
+          connectUi(prof.connection);
+          document.getElementById('connectBtn').dataset.conn = JSON.stringify(prof.connection || {});
+        } catch (_) { connectUi({ direction: 'none' }); }
+
+        await loadComments();
+      } catch (e) {
+        toast('error', e.message || 'Failed to load room.');
+        setTimeout(() => location.href = 'search.html', 650);
+      } finally {
+        document.getElementById('pageLoading').classList.add('hidden');
+        document.getElementById('page').classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('imgPrev').addEventListener('click', () => setImg(idx - 1));
+    document.getElementById('imgNext').addEventListener('click', () => setImg(idx + 1));
+
+    // Ensure comment login link preserves current room
+    const commentLoginLink = document.querySelector('#commentGate a[href="login.html"]');
+    if (commentLoginLink) {
+      commentLoginLink.href = 'login.html?next=' + nextParam;
+    }
+
+    document.getElementById('viewContactBtn').addEventListener('click', () => {
+      if (!me) {
+        toast('info', 'Please login to view contact.');
+        setTimeout(() => location.href = 'login.html?next=' + nextParam, 600);
+        return;
+      }
+      const title = (document.getElementById('title').textContent || '').trim();
+      document.getElementById('cName').textContent = landlord?.name || 'Landlord';
+      const phone = landlord?.phone || '';
+      const email = landlord?.email || '';
+
+      document.getElementById('callBtn').href = phone ? `tel:${encodeURIComponent(phone)}` : '#';
+
+      if (email) {
+        const subject = encodeURIComponent('Room enquiry via RoomChha?');
+        const body = encodeURIComponent(
+          `Hi, it's me.\n\nI would love to see your room that you posted on RoomChha? (${title}).\n\nPlease let me know if it is still available.`
+        );
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(email)}&su=${subject}&body=${body}`;
+        document.getElementById('mailBtn').setAttribute('href', gmailUrl);
+        document.getElementById('mailBtn').setAttribute('target', '_blank');
+        document.getElementById('mailBtn').setAttribute('rel', 'noopener');
+      } else {
+        document.getElementById('mailBtn').href = '#';
+      }
+      contact.open();
+    });
+
+    document.getElementById('reportBtn').addEventListener('click', () => {
+      if (!me) {
+        toast('info', 'Please login to report.');
+        setTimeout(() => location.href = 'login.html?next=' + nextParam, 600);
+        return;
+      }
+      report.open();
+    });
+
+    document.getElementById('reportForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('reportSendBtn');
+      setLoading(btn, true, 'Submitting...');
+      try {
+        const fd = new FormData(e.target);
+        await api('php/search_rooms.php', { method:'POST', body: { action:'report', room_id: roomId, reason: fd.get('reason'), details: fd.get('details') }});
+        toast('success', 'Report submitted. Thank you.');
+        report.close();
+        e.target.reset();
+      } catch (err) {
+        toast('error', err.message || 'Report failed.');
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+
+    document.getElementById('commentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('commentBtn');
+      setLoading(btn, true, 'Posting...');
+      try {
+        const fd = new FormData(e.target);
+        await api('php/add_comment.php', { method:'POST', body: { action:'add', room_id: roomId, rating: fd.get('rating'), comment: fd.get('comment') }});
+        toast('success', 'Review posted.');
+        e.target.reset();
+        await loadComments();
+      } catch (err) {
+        toast('error', err.message || 'Failed to post.');
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+
+    document.getElementById('bookmarkBtn')?.addEventListener('click', async () => {
+      if (!me) return;
+      const btn = document.getElementById('bookmarkBtn');
+      const icon = document.getElementById('bookmarkIcon');
+      const label = document.getElementById('bookmarkLabel');
+      const isBookmarked = btn?.dataset.bookmarked === 'true';
+      try {
+        if (isBookmarked) {
+          await api('php/bookmarks.php', { method: 'POST', body: { action: 'remove', room_id: roomId } });
+          icon.textContent = '☆';
+          label.textContent = 'Bookmark';
+          btn.dataset.bookmarked = 'false';
+          toast('success', 'Removed from bookmarks.');
+        } else {
+          await api('php/bookmarks.php', { method: 'POST', body: { action: 'add', room_id: roomId } });
+          icon.textContent = '★';
+          label.textContent = 'Remove bookmark';
+          btn.dataset.bookmarked = 'true';
+          toast('success', 'Bookmarked.');
+        }
+      } catch (err) {
+        toast('error', err.message || 'Failed.');
+      }
+    });
+
+    document.getElementById('connectBtn').addEventListener('click', async () => {
+      if (!me) {
+        toast('info', 'Please login to connect.');
+        setTimeout(() => location.href = 'login.html?next=' + nextParam, 600);
+        return;
+      }
+      const raw = document.getElementById('connectBtn').dataset.conn || '{}';
+      let conn = {};
+      try { conn = JSON.parse(raw); } catch {}
+      const btn = document.getElementById('connectBtn');
+      try {
+        if (conn.direction === 'outgoing' && conn.status === 'pending') {
+          await api('php/send_connect.php', { method:'POST', body: { action:'cancel', recipient_id: landlord.id }});
+          toast('info', 'Request cancelled.');
+        } else if (conn.direction === 'connected') {
+          toast('success', 'Already connected.');
+          return;
+        } else if (conn.direction === 'incoming' && conn.status === 'pending') {
+          toast('info', 'Incoming request. Please accept/reject from the bell.');
+          return;
+        } else {
+          await api('php/send_connect.php', { method:'POST', body: { action:'send', recipient_id: landlord.id }});
+          toast('success', 'Connection request sent.');
+        }
+        const prof = await api('php/handle_notification.php?action=profile&id=' + encodeURIComponent(landlord.id));
+        connectUi(prof.connection);
+        btn.dataset.conn = JSON.stringify(prof.connection || {});
+      } catch (err) {
+        toast('error', err.message || 'Failed.');
+      }
+    });
+
+    loadRoom();
+  </script>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-tagline">If you have a property to rent or are looking for one, remember RoomChha? — Kathmandu's trusted room rental platform.</div>
+      </div>
+      <div class="footer-section">
+        <div class="footer-heading">Contact Us</div>
+        <div class="footer-contact">
+          <div class="footer-contact-item"><strong>Email:</strong> <a href="mailto:supportroomchha@gmail.com" class="rc-link">supportroomchha@gmail.com</a></div>
+          <div class="footer-contact-item"><strong>Phone:</strong> <a href="tel:9806599987" class="rc-link">9806599987</a></div>
+        </div>
+      </div>
+      <div class="footer-section">
+        <div class="footer-heading">Support</div>
+        <div class="footer-links">
+          <a href="index.html#about" class="rc-link">About Us</a>
+          <a href="index.html#privacy" class="rc-link">Privacy Policy</a>
+          <a href="index.html#terms" class="rc-link">Terms & Conditions</a>
+          <a href="index.html#help" class="rc-link">Help & Support</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="text-sm text-slate-600">© <span id="y"></span> <span class="font-semibold text-slate-900">RoomChha?</span> — Kathmandu Room Rentals. Built with love for Nepali students.</div>
+    </div>
+  </footer>
+</body>
+</html>

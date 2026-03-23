@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RoomChha? • Landlord Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="page-bg">
+  <header id="rcNavbar" class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo-link">
+        <div class="logo-icon" style="background:linear-gradient(135deg, var(--rc-maroon), #5a0000);">
+          <span class="text-white font-extrabold text-lg">R?</span>
+        </div>
+        <div class="logo-title">RoomChha?</div>
+      </a>
+      <nav id="rcNavRight" class="nav-right"></nav>
+    </div>
+  </header>
+
+  <main class="container py-8">
+    <div class="flex flex-col gap-4 sm-flex-row sm-items-end sm-justify-between">
+      <div>
+        <div class="text-sm text-slate-600">Landlord</div>
+        <h1 class="text-2xl font-extrabold text-slate-900">Dashboard</h1>
+      </div>
+      <a href="search.html" class="rc-btn rounded-xl px-4 py-2 text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline">View public listings</a>
+    </div>
+
+    <div class="mt-6 grid lg-grid-details gap-6">
+      <section class="rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-6">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <div class="text-sm font-semibold text-slate-900">Post a room</div>
+            <div class="text-sm text-slate-600">New rooms require admin approval before going live.</div>
+          </div>
+        </div>
+
+        <form id="postForm" class="mt-5 space-y-4" enctype="multipart/form-data">
+          <div class="form-group">
+            <label class="form-label">Title</label>
+            <input name="title" required minlength="6" class="form-input rc-focus" placeholder="e.g., Sunny room near Pulchowk campus" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea name="description" rows="4" required minlength="20" class="form-input rc-focus" placeholder="Describe the room, access, cleanliness, water, Wi‑Fi, nearby landmarks..."></textarea>
+          </div>
+          <div class="grid gap-3 sm-grid-2">
+            <div class="form-group">
+              <label class="form-label">Rent (NPR)</label>
+              <input name="rent_npr" type="number" required min="1000" max="10000" class="form-input rc-focus" placeholder="10000" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Size (sqft)</label>
+              <input name="size_sqft" type="number" min="0" class="form-input rc-focus" placeholder="140" />
+            </div>
+          </div>
+          <div class="grid gap-3 sm-grid-2">
+            <div class="form-group">
+              <label class="form-label">Area</label>
+              <input name="area" required class="form-input rc-focus" placeholder="e.g., Chabahil" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Location (full)</label>
+              <input name="location" required class="form-input rc-focus" placeholder="e.g., Chabahil Chowk, Kathmandu" />
+            </div>
+          </div>
+          <div class="grid gap-3 sm-grid-2">
+            <div class="form-group">
+              <label class="form-label">Available from</label>
+              <input name="available_from" type="date" class="form-input rc-focus" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Roommates allowed</label>
+              <select name="roommates_allowed" class="form-input rc-focus">
+                <option value="1">Yes</option>
+                <option value="0">No (solo preferred)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Amenities</label>
+            <div class="mt-2 grid grid-cols-2 md-grid-3 gap-2 text-sm">
+              <label class="flex items-center gap-2"><input type="checkbox" name="amenities" value="wifi" /> Wi‑Fi</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="amenities" value="furnished" /> Furnished</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="amenities" value="kitchen" /> Kitchen</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="amenities" value="laundry" /> Laundry</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="amenities" value="parking" /> Parking</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="amenities" value="electricity_backup" /> Backup</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="amenities" value="attached_bathroom" /> Ensuite</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="amenities" value="balcony" /> Balcony</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="amenities" value="security" /> Security</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Rules (optional)</label>
+            <textarea name="rules" rows="2" class="form-input rc-focus" placeholder="No smoking indoors. Quiet hours after 9 PM."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Images (up to 5)</label>
+            <input name="images[]" type="file" accept="image/*" multiple class="form-input input-file rounded-xl" />
+            <div class="mt-1 text-xs text-slate-500">JPG/PNG/WebP up to 5MB each.</div>
+          </div>
+          <button id="postBtn" class="w-full rc-btn rounded-2xl px-4 py-3 text-sm font-semibold btn-maroon">
+            Submit for approval
+          </button>
+        </form>
+      </section>
+
+      <aside class="rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-6">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <div class="text-sm font-semibold text-slate-900">Manage my rooms</div>
+            <div class="text-sm text-slate-600">Edit or delete your listings.</div>
+          </div>
+          <button id="refreshBtn" class="rc-btn rounded-xl px-3 py-2 text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline">Refresh</button>
+        </div>
+        <div id="roomsLoading" class="mt-4 space-y-3">
+          <div class="h-20 rounded-2xl border border-slate-200 rc-shimmer"></div>
+          <div class="h-20 rounded-2xl border border-slate-200 rc-shimmer"></div>
+        </div>
+        <div id="rooms" class="hidden mt-4 space-y-3"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="editModal" class="hidden fixed inset-0 z-50 modal-overlay p-4">
+    <div data-modal-panel class="rc-modal rc-shadow max-w-2xl w-full mx-auto mt-10 rounded-3xl border border-slate-200 bg-white overflow-hidden">
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+        <div class="font-extrabold text-slate-900">Edit room</div>
+        <button data-modal-close class="text-slate-600 hover-text-slate-900" aria-label="Close">✕</button>
+      </div>
+      <form id="editForm" class="p-5 space-y-4" enctype="multipart/form-data">
+        <input type="hidden" name="room_id" />
+        <div class="form-group">
+          <label class="form-label">Title</label>
+          <input name="title" required minlength="6" class="form-input rc-focus" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea name="description" rows="4" required minlength="20" class="form-input rc-focus"></textarea>
+        </div>
+        <div class="grid gap-3 sm-grid-2">
+          <div class="form-group">
+            <label class="form-label">Rent (NPR)</label>
+            <input name="rent_npr" type="number" required min="1000" max="10000" class="form-input rc-focus" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Size (sqft)</label>
+            <input name="size_sqft" type="number" min="0" class="form-input rc-focus" />
+          </div>
+        </div>
+        <div class="grid gap-3 sm-grid-2">
+          <div class="form-group">
+            <label class="form-label">Area</label>
+            <input name="area" required class="form-input rc-focus" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Location</label>
+            <input name="location" required class="form-input rc-focus" />
+          </div>
+        </div>
+        <div class="grid gap-3 sm-grid-2">
+          <div class="form-group">
+            <label class="form-label">Available from</label>
+            <input name="available_from" type="date" class="form-input rc-focus" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Roommates allowed</label>
+            <select name="roommates_allowed" class="form-input rc-focus">
+              <option value="1">Yes</option>
+              <option value="0">No</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Rules</label>
+          <textarea name="rules" rows="2" class="form-input rc-focus"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Add more images (optional)</label>
+          <input name="images[]" type="file" accept="image/*" multiple class="form-input input-file rounded-xl" />
+        </div>
+        <button id="saveRoomBtn" class="w-full rc-btn rounded-2xl px-4 py-3 text-sm font-semibold btn-maroon">
+          Save & re-submit for approval
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/scripts.js"></script>
+  <script>
+    const { api, toast, setLoading, wireModal, escapeHtml, formatNpr } = window.RoomChha;
+    const edit = wireModal('#editModal');
+    let me = null;
+    let rooms = [];
+
+    async function ensureLandlord() {
+      if (!window.RoomChha.state.me) {
+        await window.RoomChha.initSession();
+      }
+      me = window.RoomChha.state.me;
+      if (!me) {
+        toast('info', 'Please login as landlord.');
+        setTimeout(() => location.href = 'login.html', 550);
+        return false;
+      }
+      if (me.user_type !== 'landlord') {
+        toast('error', 'Landlord access only.');
+        setTimeout(() => location.href = 'search.html', 550);
+        return false;
+      }
+      return true;
+    }
+
+    function statusPill(status) {
+      const map = {
+        approved: 'status-approved',
+        pending: 'status-pending',
+        rejected: 'status-rejected',
+      };
+      const cls = map[status] || 'rc-badge rounded-full px-3 py-1 text-xs font-semibold border border-slate-200 bg-white text-slate-700';
+      return `<span class="rounded-full border px-3 py-1 text-xs font-semibold ${cls}">${escapeHtml(status)}</span>`;
+    }
+
+    function renderRooms() {
+      const box = document.getElementById('rooms');
+      box.innerHTML = rooms.length ? rooms.map(r => `
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+          <div class="flex items-start justify-between gap-4">
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-slate-900 truncate">${escapeHtml(r.title)}</div>
+              <div class="mt-1 text-xs text-slate-600 truncate">${escapeHtml(r.location)} • ${escapeHtml(r.area)}</div>
+              <div class="mt-2 flex flex-wrap gap-2 items-center">
+                <span class="text-xs font-semibold" style="color:var(--rc-maroon)">NPR ${formatNpr(r.rent_npr)}</span>
+                ${statusPill(r.status)}
+                <span class="text-xs text-slate-500">${(r.comments_count || 0)} comments</span>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <a class="rc-btn rounded-xl px-3 py-2 text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline" href="details.html?id=${r.id}">Preview</a>
+              <button class="editBtn rc-btn rounded-xl px-3 py-2 text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline" data-id="${r.id}">Edit</button>
+              <button class="delBtn rc-btn rounded-xl px-3 py-2 text-sm font-semibold btn-maroon" data-id="${r.id}">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join('') : `
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
+          No rooms yet. Post your first listing on the left.
+        </div>
+      `;
+
+      box.querySelectorAll('.editBtn').forEach(b => b.addEventListener('click', () => openEdit(b.dataset.id)));
+      box.querySelectorAll('.delBtn').forEach(b => b.addEventListener('click', () => doDelete(b.dataset.id)));
+    }
+
+    async function loadMine() {
+      document.getElementById('roomsLoading').classList.remove('hidden');
+      document.getElementById('rooms').classList.add('hidden');
+      try {
+        const out = await api('php/post_room.php?action=list_mine');
+        rooms = out.rooms || [];
+        renderRooms();
+      } catch (e) {
+        toast('error', e.message || 'Failed to load rooms.');
+      } finally {
+        document.getElementById('roomsLoading').classList.add('hidden');
+        document.getElementById('rooms').classList.remove('hidden');
+      }
+    }
+
+    async function doDelete(id) {
+      if (!confirm('Delete this room? This cannot be undone.')) return;
+      try {
+        await api('php/post_room.php', { method: 'POST', body: { action: 'delete', room_id: id } });
+        toast('success', 'Room deleted.');
+        await loadMine();
+      } catch (e) {
+        toast('error', e.message || 'Delete failed.');
+      }
+    }
+
+    function openEdit(id) {
+      const r = rooms.find(x => String(x.id) === String(id));
+      if (!r) return;
+      const f = document.getElementById('editForm');
+      f.room_id.value = r.id;
+      f.title.value = r.title || '';
+      f.description.value = r.description || '';
+      f.rent_npr.value = r.rent_npr || '';
+      f.size_sqft.value = r.size_sqft || '';
+      f.area.value = r.area || '';
+      f.location.value = r.location || '';
+      f.available_from.value = (r.available_from || '').slice(0,10);
+      f.roommates_allowed.value = String(r.roommates_allowed ?? 1);
+      f.rules.value = r.rules || '';
+      edit.open();
+    }
+
+    document.getElementById('postForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('postBtn');
+      setLoading(btn, true, 'Submitting...');
+      try {
+        const fd = new FormData(e.target);
+        fd.append('action', 'create');
+        const res = await fetch('php/post_room.php', { method:'POST', body: fd, credentials:'same-origin', headers: { 'X-CSRF-Token': window.RoomChha.state.csrf || '' }});
+        const out = await res.json();
+        if (!res.ok || out.ok === false) throw new Error(out.error || 'Post failed.');
+        toast('success', out.message || 'Submitted.');
+        e.target.reset();
+        await loadMine();
+      } catch (err) {
+        toast('error', err.message || 'Post failed.');
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+
+    document.getElementById('editForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('saveRoomBtn');
+      setLoading(btn, true, 'Saving...');
+      try {
+        const fd = new FormData(e.target);
+        fd.append('action', 'update');
+        const res = await fetch('php/post_room.php', { method:'POST', body: fd, credentials:'same-origin', headers: { 'X-CSRF-Token': window.RoomChha.state.csrf || '' }});
+        const out = await res.json();
+        if (!res.ok || out.ok === false) throw new Error(out.error || 'Update failed.');
+        toast('success', out.message || 'Updated.');
+        edit.close();
+        await loadMine();
+      } catch (err) {
+        toast('error', err.message || 'Update failed.');
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', loadMine);
+
+    (async () => {
+      const ok = await ensureLandlord();
+      if (!ok) return;
+      await loadMine();
+    })();
+  </script>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-tagline">If you have a property to rent or are looking for one, remember RoomChha? — Kathmandu's trusted room rental platform.</div>
+      </div>
+      <div class="footer-section">
+        <div class="footer-heading">Contact Us</div>
+        <div class="footer-contact">
+          <div class="footer-contact-item"><strong>Email:</strong> <a href="mailto:supportroomchha@gmail.com" class="rc-link">supportroomchha@gmail.com</a></div>
+          <div class="footer-contact-item"><strong>Phone:</strong> <a href="tel:9806599987" class="rc-link">9806599987</a></div>
+      
+        </div>
+      </div>
+      <div class="footer-section">
+        <div class="footer-heading">Support</div>
+        <div class="footer-links">
+          <a href="index.html#about" class="rc-link">About Us</a>
+          <a href="index.html#privacy" class="rc-link">Privacy Policy</a>
+          <a href="index.html#terms" class="rc-link">Terms & Conditions</a>
+          <a href="index.html#help" class="rc-link">Help & Support</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="text-sm text-slate-600">© <span id="y"></span> <span class="font-semibold text-slate-900">RoomChha?</span> — Kathmandu Room Rentals. Built with love for Nepali students.</div>
+    </div>
+  </footer>
+</body>
+</html>

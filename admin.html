@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RoomChha? • Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="page-bg">
+  <header id="rcNavbar" class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo-link">
+        <div class="logo-icon" style="background:linear-gradient(135deg, var(--rc-maroon), #5a0000);">
+          <span class="text-white font-extrabold text-lg">R?</span>
+        </div>
+        <div class="logo-title">RoomChha?</div>
+      </a>
+      <nav id="rcNavRight" class="nav-right"></nav>
+    </div>
+  </header>
+
+  <main class="container py-8">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <div class="text-sm text-slate-600">Admin Panel</div>
+        <h1 class="text-2xl font-extrabold text-slate-900">Moderation & Approvals</h1>
+      </div>
+      <button id="refreshBtn" class="rc-btn rounded-xl px-4 py-2 text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline">Refresh</button>
+    </div>
+
+    <div id="gate" class="hidden mt-6 rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-6 max-w-xl">
+      <div class="text-lg font-extrabold text-slate-900">Admin login</div>
+      <div class="mt-1 text-sm text-slate-600">Sign in with your admin account to manage approvals.</div>
+      <form id="adminLogin" class="mt-4 space-y-3">
+        <input name="email" type="email" class="form-input rc-focus w-full" placeholder="Admin email" required />
+        <input name="password" type="password" class="form-input rc-focus w-full" placeholder="Admin password" required />
+        <button id="adminLoginBtn" class="w-full rc-btn rounded-2xl px-4 py-3 text-sm font-semibold btn-maroon">Login as admin</button>
+      </form>
+    </div>
+
+    <div id="loading" class="mt-6 grid md-grid-2 gap-4">
+      <div class="h-40 rounded-3xl border border-slate-200 rc-shimmer"></div>
+      <div class="h-40 rounded-3xl border border-slate-200 rc-shimmer"></div>
+    </div>
+
+    <div id="content" class="hidden mt-6">
+      <div id="adminStats" class="mb-4 flex flex-wrap gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm">
+        <span><strong>Rooms:</strong> <span id="statTotal">0</span> total • <span id="statPending">0</span> pending • <span id="statApproved">0</span> approved</span>
+        <span><strong>Users:</strong> <span id="statUsers">0</span></span>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button class="tab rc-btn px-4 py-2 rounded-xl text-sm font-semibold btn-maroon" data-tab="rooms">Pending Rooms</button>
+        <button class="tab rc-btn px-4 py-2 rounded-xl text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline" data-tab="allrooms">All Rooms</button>
+        <button class="tab rc-btn px-4 py-2 rounded-xl text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline" data-tab="reports">Reports</button>
+        <button class="tab rc-btn px-4 py-2 rounded-xl text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline" data-tab="comments">Comments</button>
+        <button class="tab rc-btn px-4 py-2 rounded-xl text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline" data-tab="users">Users</button>
+        <button class="tab rc-btn px-4 py-2 rounded-xl text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline" data-tab="connections">Connections</button>
+      </div>
+
+      <div class="mt-4 grid gap-4">
+        <section id="tab-rooms" class="rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-6">
+          <div class="text-sm font-semibold text-slate-900">Rooms waiting for approval</div>
+          <div class="mt-3 space-y-3" id="pendingRooms"></div>
+        </section>
+
+        <section id="tab-allrooms" class="hidden rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-6">
+          <div class="text-sm font-semibold text-slate-900">All rooms (approved, pending, rejected) — Admin can delete any</div>
+          <div class="mt-3 space-y-3" id="allRooms"></div>
+        </section>
+
+        <section id="tab-reports" class="hidden rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-6">
+          <div class="text-sm font-semibold text-slate-900">Reports</div>
+          <div class="mt-3 space-y-3" id="reports"></div>
+        </section>
+
+        <section id="tab-comments" class="hidden rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-6">
+          <div class="text-sm font-semibold text-slate-900">Recent comments</div>
+          <div class="mt-3 space-y-3" id="comments"></div>
+        </section>
+
+        <section id="tab-users" class="hidden rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-6">
+          <div class="text-sm font-semibold text-slate-900">Users</div>
+          <div class="mt-3 space-y-3" id="users"></div>
+        </section>
+
+        <section id="tab-connections" class="hidden rc-shadow-sm rounded-3xl border border-slate-200 bg-white p-6">
+          <div class="text-sm font-semibold text-slate-900">Connection requests</div>
+          <div class="mt-3 space-y-3" id="connections"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/scripts.js"></script>
+  <script>
+    const { api, toast, setLoading, escapeHtml, formatNpr } = window.RoomChha;
+    let me = null;
+
+    function setTab(name) {
+      document.querySelectorAll('.tab').forEach(t => {
+        const on = t.dataset.tab === name;
+        t.style.background = on ? 'var(--rc-maroon)' : 'transparent';
+        t.style.color = on ? 'white' : '#0f172a';
+        t.classList.toggle('border', !on);
+        t.classList.toggle('border-slate-200', !on);
+      });
+      document.querySelectorAll('[id^="tab-"]').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + name).classList.remove('hidden');
+    }
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setTab(t.dataset.tab)));
+
+    function roomRow(r) {
+      const isApproved = String(r.status) === 'approved';
+      const actions = isApproved
+        ? `
+            <a href="details.html?id=${encodeURIComponent(r.id)}" class="rc-btn rounded-xl px-3 py-2 text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline">Preview</a>
+            <button class="deleteRoom rc-btn rounded-xl px-3 py-2 text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline" data-id="${r.id}">Delete</button>
+          `
+        : `
+            <a href="details.html?id=${encodeURIComponent(r.id)}" class="rc-btn rounded-xl px-3 py-2 text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline">Preview</a>
+            <button class="approve rc-btn rounded-xl px-3 py-2 text-sm font-semibold btn-sky" data-id="${r.id}">Approve</button>
+            <button class="reject rc-btn rounded-xl px-3 py-2 text-sm font-semibold btn-maroon" data-id="${r.id}">Reject</button>
+            <button class="deleteRoom rc-btn rounded-xl px-3 py-2 text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline" data-id="${r.id}">Delete</button>
+          `;
+      return `
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+          <div class="flex items-start justify-between gap-4">
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-slate-900 truncate">${escapeHtml(r.title)}</div>
+              <div class="mt-1 text-xs text-slate-600 truncate">${escapeHtml(r.location)} • ${escapeHtml(r.area)}</div>
+              <div class="mt-2 text-xs text-slate-600">Landlord: <span class="font-semibold">${escapeHtml(r.landlord_name)}</span> (${escapeHtml(r.landlord_email)})</div>
+              <div class="mt-2 text-xs font-semibold" style="color:var(--rc-maroon)">NPR ${formatNpr(r.rent_npr)}</div>
+              <div class="mt-1 text-xs text-slate-500">Status: ${escapeHtml(r.status)}</div>
+            </div>
+            <div class="flex gap-2">
+              ${actions}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function load() {
+      document.getElementById('loading').classList.remove('hidden');
+      document.getElementById('content').classList.add('hidden');
+      document.getElementById('gate').classList.add('hidden');
+      try {
+        if (!window.RoomChha.state.me) {
+          await window.RoomChha.initSession();
+        }
+        me = window.RoomChha.state.me;
+        if (!me || me.user_type !== 'admin') {
+          document.getElementById('loading').classList.add('hidden');
+          document.getElementById('gate').classList.remove('hidden');
+          return;
+        }
+        const out = await api('php/admin_approve.php?action=list');
+        const stats = out.stats || {};
+        document.getElementById('statTotal').textContent = stats.total ?? 0;
+        document.getElementById('statPending').textContent = stats.pending ?? 0;
+        document.getElementById('statApproved').textContent = stats.approved ?? 0;
+        document.getElementById('statUsers').textContent = stats.users ?? 0;
+
+        const pending = out.pending_rooms || [];
+        document.getElementById('pendingRooms').innerHTML = pending.length ? pending.map(roomRow).join('') : `
+          <div class="text-sm text-slate-600">No pending rooms.</div>
+        `;
+        document.querySelectorAll('#pendingRooms .approve').forEach(b => b.addEventListener('click', () => approve(b.dataset.id)));
+        document.querySelectorAll('#pendingRooms .reject').forEach(b => b.addEventListener('click', () => reject(b.dataset.id)));
+        document.querySelectorAll('#pendingRooms .deleteRoom').forEach(b => b.addEventListener('click', () => deleteRoom(b.dataset.id)));
+
+        const all = out.all_rooms || [];
+        document.getElementById('allRooms').innerHTML = all.length ? all.map(roomRow).join('') : `
+          <div class="text-sm text-slate-600">No rooms.</div>
+        `;
+        document.querySelectorAll('#allRooms .approve').forEach(b => b.addEventListener('click', () => approve(b.dataset.id)));
+        document.querySelectorAll('#allRooms .reject').forEach(b => b.addEventListener('click', () => reject(b.dataset.id)));
+        document.querySelectorAll('#allRooms .deleteRoom').forEach(b => b.addEventListener('click', () => deleteRoom(b.dataset.id)));
+
+        const reports = out.reports || [];
+        document.getElementById('reports').innerHTML = reports.length ? reports.map(r => `
+          <div class="rounded-2xl border border-slate-200 bg-white p-4">
+            <div class="text-sm font-bold text-slate-900">#${r.id} • ${escapeHtml(r.room_title)}</div>
+            <div class="mt-1 text-xs text-slate-600">By ${escapeHtml(r.reporter_name)} • ${escapeHtml(r.created_at)}</div>
+            <div class="mt-2 text-sm text-slate-700">${escapeHtml(r.reason)}</div>
+            <div class="mt-3 flex gap-2">
+              <a href="details.html?id=${encodeURIComponent(r.room_id)}" class="rc-btn rounded-xl px-3 py-2 text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline">Open room</a>
+              <button class="closeReport rc-btn rounded-xl px-3 py-2 text-sm font-semibold btn-sky" data-id="${r.id}">Close</button>
+            </div>
+          </div>
+        `).join('') : `<div class="text-sm text-slate-600">No reports.</div>`;
+        document.querySelectorAll('.closeReport').forEach(b => b.addEventListener('click', () => closeReport(b.dataset.id)));
+
+        const comments = out.comments || [];
+        document.getElementById('comments').innerHTML = comments.length ? comments.map(c => `
+          <div class="rounded-2xl border border-slate-200 bg-white p-4">
+            <div class="flex items-start justify-between gap-4">
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-slate-900 truncate">${escapeHtml(c.room_title)}</div>
+                <div class="mt-1 text-xs text-slate-600">By ${escapeHtml(c.user_name)} • ${escapeHtml(c.created_at)} • ${'★'.repeat(Number(c.rating || 0))}</div>
+                <div class="mt-2 text-sm text-slate-700">${escapeHtml(c.comment)}</div>
+              </div>
+              <div class="flex gap-2">
+                <a href="details.html?id=${encodeURIComponent(c.room_id)}" class="rc-btn rounded-xl px-3 py-2 text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline">Open</a>
+                <button class="delComment rc-btn rounded-xl px-3 py-2 text-sm font-semibold btn-maroon" data-id="${c.id}">Delete</button>
+              </div>
+            </div>
+          </div>
+        `).join('') : `<div class="text-sm text-slate-600">No comments.</div>`;
+        document.querySelectorAll('.delComment').forEach(b => b.addEventListener('click', () => deleteComment(b.dataset.id)));
+
+        const users = out.users || [];
+        document.getElementById('users').innerHTML = users.length ? users.map(u => `
+          <div class="rounded-2xl border border-slate-200 bg-white p-4">
+            <div class="flex items-start justify-between gap-4">
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-slate-900 truncate">${escapeHtml(u.full_name)}</div>
+                <div class="mt-1 text-xs text-slate-600 truncate">${escapeHtml(u.email)} • ${escapeHtml(u.user_type)} • Verified: ${u.email_verified == 1 ? 'Yes' : 'No'}</div>
+              </div>
+              <a class="rc-btn rounded-xl px-3 py-2 text-sm font-semibold btn-outline border border-slate-200 rc-btn-outline" href="profile.html?id=${encodeURIComponent(u.id)}">Open</a>
+            </div>
+          </div>
+        `).join('') : `<div class="text-sm text-slate-600">No users.</div>`;
+
+        const conns = out.connections || [];
+        document.getElementById('connections').innerHTML = conns.length ? conns.map(c => `
+          <div class="rounded-2xl border border-slate-200 bg-white p-4">
+            <div class="text-sm font-bold text-slate-900">#${c.id} • ${escapeHtml(c.requester_name)} → ${escapeHtml(c.recipient_name)}</div>
+            <div class="mt-1 text-xs text-slate-600">${escapeHtml(c.status)} • ${escapeHtml(c.created_at)}</div>
+          </div>
+        `).join('') : `<div class="text-sm text-slate-600">No connections yet.</div>`;
+
+        document.getElementById('loading').classList.add('hidden');
+        document.getElementById('content').classList.remove('hidden');
+        setTab('rooms');
+      } catch (e) {
+        toast('error', e.message || 'Failed to load admin data.');
+        document.getElementById('loading').classList.add('hidden');
+      }
+    }
+
+    async function approve(id) {
+      try {
+        await api('php/admin_approve.php', { method:'POST', body:{ action:'approve_room', room_id:id } });
+        toast('success', 'Room approved.');
+        await load();
+      } catch (e) { toast('error', e.message); }
+    }
+    async function reject(id) {
+      try {
+        await api('php/admin_approve.php', { method:'POST', body:{ action:'reject_room', room_id:id } });
+        toast('info', 'Room rejected.');
+        await load();
+      } catch (e) { toast('error', e.message); }
+    }
+    async function deleteComment(id) {
+      if (!confirm('Delete this comment?')) return;
+      try {
+        await api('php/admin_approve.php', { method:'POST', body:{ action:'delete_comment', comment_id:id } });
+        toast('success', 'Comment deleted.');
+        await load();
+      } catch (e) { toast('error', e.message); }
+    }
+    async function closeReport(id) {
+      try {
+        await api('php/admin_approve.php', { method:'POST', body:{ action:'close_report', report_id:id } });
+        toast('success', 'Report closed.');
+        await load();
+      } catch (e) { toast('error', e.message); }
+    }
+
+    async function deleteRoom(id) {
+      if (!confirm('Remove this room? This cannot be undone.')) return;
+      try {
+        await api('php/admin_approve.php', { method:'POST', body:{ action:'delete_room', room_id:id } });
+        toast('success', 'Room removed.');
+        await load();
+      } catch (e) { toast('error', e.message); }
+    }
+
+    document.getElementById('refreshBtn').addEventListener('click', load);
+
+    document.getElementById('adminLogin').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('adminLoginBtn');
+      setLoading(btn, true, 'Logging in...');
+      try {
+        const fd = new FormData(e.target);
+        const out = await api('php/login.php', { method:'POST', body: { action:'login', email: fd.get('email'), password: fd.get('password') } });
+        toast('success', 'Admin logged in.');
+        setTimeout(() => location.href = out.redirect || 'admin.html', 450);
+      } catch (err) {
+        toast('error', err.message || 'Login failed.');
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+
+    load();
+  </script>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-tagline">If you have a property to rent or are looking for one, remember RoomChha? — Kathmandu's trusted room rental platform.</div>
+      </div>
+      <div class="footer-section">
+        <div class="footer-heading">Contact Us</div>
+        <div class="footer-contact">
+          <div class="footer-contact-item"><strong>Email:</strong> <a href="mailto:supportroomchha@gmail.com" class="rc-link">supportroomchha@gmail.com</a></div>
+          <div class="footer-contact-item"><strong>Phone:</strong> <a href="tel:9806599987" class="rc-link">9806599987</a></div>
+        </div>
+      </div>
+      <div class="footer-section">
+        <div class="footer-heading">Support</div>
+        <div class="footer-links">
+          <a href="index.html#about" class="rc-link">About Us</a>
+          <a href="index.html#privacy" class="rc-link">Privacy Policy</a>
+          <a href="index.html#terms" class="rc-link">Terms & Conditions</a>
+          <a href="index.html#help" class="rc-link">Help & Support</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="text-sm text-slate-600">© <span id="y"></span> <span class="font-semibold text-slate-900">RoomChha?</span> — Kathmandu Room Rentals. Built with love for Nepali students.</div>
+    </div>
+  </footer>
+</body>
+</html>
